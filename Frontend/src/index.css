@@ -1,0 +1,585 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    min-height: 100vh;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 15px;
+    color: #fff;
+  }
+
+  body {
+    background: transparent;
+  }
+
+  *, *::before, *::after {
+    font-family: inherit;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   DARK OVERLAY — sits above the bg image
+   ══════════════════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 35, 50, 0.60) 0%,
+    rgba(46, 74, 95, 0.50) 50%,
+    rgba(20, 35, 50, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════
+   PAGE WRAPPERS — all transparent
+   ══════════════════════════════════════════════════════ */
+.page-bg,
+.min-h-screen,
+.flex.min-h-screen {
+  background: transparent !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   FROSTED GLASS CARDS
+   Semi-transparent dark blue — image shows through
+   Uses !important to override ALL inline styles
+   ══════════════════════════════════════════════════════ */
+
+/* Every white/light card → dark frosted glass */
+div[style*="rgba(255,255,255,0.9"],
+div[style*="rgba(255,255,255,0.85"],
+div[style*="rgba(255,255,255,0.8"],
+div[style*="rgba(255,255,255,0.75"],
+div[style*="rgba(255,255,255,0.7"],
+div[style*="rgba(255,255,255,0.65"],
+div[style*="rgba(255,255,255,0.6"],
+div[style*="rgba(255,255,255,0.5"] {
+  background: rgba(30, 50, 75, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* F0F6FA inner sections */
+div[style*="background:#F0F6FA"],
+div[style*="background: #F0F6FA"],
+div[style*="background:\"#F0F6FA\""],
+div[style*="background: '#F0F6FA'"] {
+  background: rgba(30, 50, 75, 0.35) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* C8DFF0 sections */
+div[style*="background:#C8DFF0"],
+div[style*="background: #C8DFF0"],
+div[style*="background: '#C8DFF0'"] {
+  background: rgba(46, 74, 95, 0.40) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* .card and .glass-card */
+.card,
+.glass-card {
+  background: rgba(30, 50, 75, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Tailwind rounded cards with inline white backgrounds */
+.rounded-xl[style],
+.rounded-2xl[style],
+.rounded-xl[class],
+.rounded-2xl[class] {
+  background: rgba(30, 50, 75, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* Shadow cards */
+.shadow-md,
+.shadow-xl,
+.shadow-sm {
+  background: rgba(30, 50, 75, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   TEXT — pure white everywhere
+   ══════════════════════════════════════════════════════ */
+h1, h2, h3, h4, h5, h6,
+p, span, td, th, label, a,
+div, li, strong, em {
+  color: #fff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.50);
+}
+
+/* Keep status badge text readable */
+.text-green-800 { color: #bbf7d0 !important; text-shadow: none !important; }
+.text-red-800   { color: #fecaca !important; text-shadow: none !important; }
+.text-yellow-800 { color: #fef08a !important; text-shadow: none !important; }
+.text-blue-800  { color: #bfdbfe !important; text-shadow: none !important; }
+.text-purple-800 { color: #e9d5ff !important; text-shadow: none !important; }
+.text-teal-800  { color: #99f6e4 !important; text-shadow: none !important; }
+.text-gray-700  { color: #e5e7eb !important; text-shadow: none !important; }
+
+/* ══════════════════════════════════════════════════════
+   TABLE HEADERS
+   ══════════════════════════════════════════════════════ */
+thead tr,
+tr[style*="background:#2E4A5F"],
+tr[style*="background: #2E4A5F"] {
+  background: rgba(20, 35, 52, 0.70) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+tbody tr {
+  background: rgba(30, 50, 75, 0.25) !important;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(30, 50, 75, 0.35) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   INPUTS — frosted glass, white text
+   ══════════════════════════════════════════════════════ */
+input:not([type="color"]),
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background: rgba(255, 255, 255, 0.20) !important;
+  border-color: rgba(255, 255, 255, 0.60) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(200, 223, 240, 0.20) !important;
+}
+
+select option {
+  background: #1e3248 !important;
+  color: #fff !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   BUTTONS — frosted glass like landing page
+   Semi-transparent dark blue, white border, white text
+   ══════════════════════════════════════════════════════ */
+
+/* ALL buttons get glass base */
+button {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  transition: all 0.2s ease !important;
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.40) !important;
+}
+
+/* Primary — dark blue glass */
+button[style*="linear-gradient"],
+.btn-primary {
+  background: rgba(30, 55, 80, 0.55) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.40) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+  font-weight: 700 !important;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+button[style*="linear-gradient"]:hover,
+.btn-primary:hover {
+  background: rgba(30, 55, 80, 0.75) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Secondary / light buttons */
+button[style*="background:#F0F6FA"],
+button[style*="background: #F0F6FA"],
+button[style*="background: 'rgba(255"],
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+button[style*="background:#F0F6FA"]:hover,
+button[style*="background: #F0F6FA"]:hover,
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Danger buttons */
+button[style*="ef4444"],
+button[style*="b91c1c"] {
+  background: rgba(153, 27, 27, 0.55) !important;
+  border: 1.5px solid rgba(255, 150, 150, 0.40) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+}
+
+button[style*="ef4444"]:hover,
+button[style*="b91c1c"]:hover {
+  background: rgba(153, 27, 27, 0.75) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Green buttons */
+button[style*="22c55e"],
+button[style*="15803d"] {
+  background: rgba(21, 128, 61, 0.55) !important;
+  border: 1.5px solid rgba(100, 220, 130, 0.40) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+}
+
+/* Toggle/switch buttons — keep small */
+button[style*="borderRadius:12"],
+button[style*="border-radius: 12px"] {
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   MODAL
+   ══════════════════════════════════════════════════════ */
+.fixed.inset-0.z-50 {
+  background: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.fixed.inset-0.z-50 > div > div {
+  background: rgba(20, 38, 58, 0.80) !important;
+  backdrop-filter: blur(28px) !important;
+  -webkit-backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR
+   ══════════════════════════════════════════════════════ */
+.sidebar-link {
+  display: block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  color: rgba(255, 255, 255, 0.85) !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+}
+.sidebar-link-active {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════
+   STATUS BADGES — all frosted glass, white text
+   Covers Tailwind classes AND inline style badges
+   ══════════════════════════════════════════════════════ */
+
+/* Tailwind badge backgrounds → frosted glass */
+.bg-green-100  { background: rgba(20, 70, 40, 0.55) !important; border: 1px solid rgba(100,220,130,0.35) !important; backdrop-filter: blur(8px) !important; }
+.bg-red-100    { background: rgba(100, 20, 20, 0.55) !important; border: 1px solid rgba(255,100,100,0.35) !important; backdrop-filter: blur(8px) !important; }
+.bg-yellow-100 { background: rgba(80, 55, 10, 0.55) !important; border: 1px solid rgba(220,180,50,0.35) !important;  backdrop-filter: blur(8px) !important; }
+.bg-blue-100   { background: rgba(20, 40, 100, 0.55) !important; border: 1px solid rgba(100,150,255,0.35) !important; backdrop-filter: blur(8px) !important; }
+.bg-purple-100 { background: rgba(60, 20, 100, 0.55) !important; border: 1px solid rgba(180,100,255,0.35) !important; backdrop-filter: blur(8px) !important; }
+.bg-teal-100   { background: rgba(10, 70, 70, 0.55) !important;  border: 1px solid rgba(50,200,200,0.35) !important;  backdrop-filter: blur(8px) !important; }
+.bg-gray-100   { background: rgba(40, 50, 70, 0.55) !important;  border: 1px solid rgba(150,170,200,0.35) !important; backdrop-filter: blur(8px) !important; }
+.bg-orange-100 { background: rgba(100, 40, 10, 0.55) !important; border: 1px solid rgba(255,150,50,0.35) !important;  backdrop-filter: blur(8px) !important; }
+
+/* All Tailwind badge text → white */
+.text-green-800, .text-green-700, .text-green-600,
+.text-red-800,   .text-red-700,   .text-red-600,
+.text-yellow-800,.text-yellow-700,.text-yellow-600,
+.text-blue-800,  .text-blue-700,  .text-blue-600,
+.text-purple-800,.text-purple-700,.text-purple-600,
+.text-teal-800,  .text-teal-700,  .text-teal-600,
+.text-gray-800,  .text-gray-700,  .text-gray-600,
+.text-orange-800,.text-orange-700,.text-orange-600 {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+}
+
+/* Inline style green badges (#d5f5e3 = NORMAL, APPROVED, Active, Success) */
+span[style*="#d5f5e3"], div[style*="#d5f5e3"],
+span[style*="d5f5e3"],  div[style*="d5f5e3"] {
+  background: rgba(20, 70, 40, 0.55) !important;
+  border: 1px solid rgba(100,220,130,0.40) !important;
+  color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+}
+
+/* Inline style red badges (#fde8e8 = FAILED, DELETE, REJECT, CRITICAL) */
+span[style*="#fde8e8"], div[style*="#fde8e8"],
+span[style*="fde8e8"],  div[style*="fde8e8"] {
+  background: rgba(100, 20, 20, 0.55) !important;
+  border: 1px solid rgba(255,100,100,0.40) !important;
+  color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+}
+
+/* Inline style yellow badges (#fef9c3 = UPDATE, PENDING) */
+span[style*="#fef9c3"], div[style*="#fef9c3"],
+span[style*="fef9c3"],  div[style*="fef9c3"],
+span[style*="#fef08a"], div[style*="#fef08a"] {
+  background: rgba(80, 55, 10, 0.55) !important;
+  border: 1px solid rgba(220,180,50,0.40) !important;
+  color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+}
+
+/* Inline style blue badges (#e8f4fd = LOGIN, SCHEDULED) */
+span[style*="#e8f4fd"], div[style*="#e8f4fd"],
+span[style*="e8f4fd"],  div[style*="e8f4fd"],
+span[style*="#dbeafe"], div[style*="#dbeafe"] {
+  background: rgba(20, 40, 100, 0.55) !important;
+  border: 1px solid rgba(100,150,255,0.40) !important;
+  color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+}
+
+/* Inline style purple badges */
+span[style*="#f3e8ff"], div[style*="#f3e8ff"],
+span[style*="#e9d5ff"], div[style*="#e9d5ff"] {
+  background: rgba(60, 20, 100, 0.55) !important;
+  border: 1px solid rgba(180,100,255,0.40) !important;
+  color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+}
+
+/* All inline badge text colors → white */
+span[style*="color:#1e8449"], span[style*="color: #1e8449"],
+span[style*="color:#c0392b"], span[style*="color: #c0392b"],
+span[style*="color:#92400e"], span[style*="color: #92400e"],
+span[style*="color:#1a5276"], span[style*="color: #1a5276"],
+span[style*="color:#166534"], span[style*="color: #166534"],
+span[style*="color:#991b1b"], span[style*="color: #991b1b"],
+span[style*="color:#1e40af"], span[style*="color: #1e40af"],
+span[style*="color:#92400e"], span[style*="color: #92400e"] {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+}
+
+/* Solid colored stat cards (orange, green, red gradient backgrounds) */
+div[style*="linear-gradient"][style*="f97316"],
+div[style*="linear-gradient"][style*="22c55e"],
+div[style*="linear-gradient"][style*="ef4444"],
+div[style*="linear-gradient"][style*="3b82f6"],
+div[style*="linear-gradient"][style*="8b5cf6"] {
+  background: rgba(30, 50, 75, 0.55) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255,255,255,0.25) !important;
+}
+
+/* fee2e2 cancel button background */
+button[style*="fee2e2"], span[style*="fee2e2"] {
+  background: rgba(100, 20, 20, 0.55) !important;
+  border: 1px solid rgba(255,100,100,0.40) !important;
+  color: #fff !important;
+}
+
+/* FFF9C4 warning notes */
+div[style*="FFF9C4"], div[style*="fff9c4"] {
+  background: rgba(80, 55, 10, 0.55) !important;
+  border: 1px solid rgba(220,180,50,0.35) !important;
+  color: #fff !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   CATCH-ALL: Any remaining solid colored backgrounds
+   on divs/spans that aren't already frosted glass
+   ══════════════════════════════════════════════════════ */
+
+/* Solid green backgrounds */
+div[style*="background:#27ae60"], div[style*="background: #27ae60"],
+div[style*="background:#22c55e"], div[style*="background: #22c55e"],
+div[style*="background:#16a34a"], div[style*="background: #16a34a"] {
+  background: rgba(20,70,40,0.55) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(100,220,130,0.35) !important;
+  color: #fff !important;
+}
+
+/* Solid red backgrounds */
+div[style*="background:#c0392b"], div[style*="background: #c0392b"],
+div[style*="background:#ef4444"], div[style*="background: #ef4444"],
+div[style*="background:#dc2626"], div[style*="background: #dc2626"] {
+  background: rgba(100,20,20,0.55) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255,100,100,0.35) !important;
+  color: #fff !important;
+}
+
+/* Solid orange backgrounds */
+div[style*="background:#f97316"], div[style*="background: #f97316"],
+div[style*="background:#ea580c"], div[style*="background: #ea580c"],
+div[style*="background:#f59e0b"], div[style*="background: #f59e0b"] {
+  background: rgba(100,50,10,0.55) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255,150,50,0.35) !important;
+  color: #fff !important;
+}
+
+/* Solid blue stat backgrounds */
+div[style*="background:#3b82f6"], div[style*="background: #3b82f6"],
+div[style*="background:#2563eb"], div[style*="background: #2563eb"] {
+  background: rgba(20,40,100,0.55) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(100,150,255,0.35) !important;
+  color: #fff !important;
+}
+
+/* Solid dark blue stat backgrounds — keep but add glass */
+div[style*="background:#2E4A5F"], div[style*="background: #2E4A5F"],
+div[style*="background:#4A6B8A"], div[style*="background: #4A6B8A"],
+div[style*="background:#7A9BB5"], div[style*="background: #7A9BB5"] {
+  backdrop-filter: blur(12px) !important;
+  color: #fff !important;
+}
+
+/* All stat number text → white */
+div[style*="fontWeight:900"], div[style*="font-weight: 900"] {
+  color: #fff !important;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   FIXED FOOTER
+   ══════════════════════════════════════════════════════ */
+#portal-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  text-align: center;
+  padding: 10px 16px;
+  background: rgba(20, 35, 50, 0.50);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  text-shadow: none !important;
+}
+
+.md\:ml-60 { padding-bottom: 40px; }
+
+/* ══════════════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════════════ */
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(0.95) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.2s ease-out; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  html, body { font-size: 14px; }
+  h1 { font-size: clamp(1.6rem, 7vw, 2.8rem) !important; }
+  .text-3xl { font-size: 1.4rem !important; }
+  .text-2xl { font-size: 1.2rem !important; }
+  table { display: block; overflow-x: auto; }
+  .p-8 { padding: 1rem !important; }
+  .p-6 { padding: 0.875rem !important; }
+  .max-w-sm, .max-w-lg, .max-w-2xl {
+    max-width: calc(100vw - 2rem) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-cols-2, .sm\:grid-cols-2 { grid-template-columns: 1fr !important; }
+  td, th { padding: 8px 10px !important; font-size: 12px !important; }
+}
+
+@media (max-width: 768px) {
+  input, select, textarea { width: 100% !important; min-width: 0 !important; }
+}
+
+body, #root { overflow-x: hidden; max-width: 100vw; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(200, 223, 240, 0.35); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(200, 223, 240, 0.55); }
+
+/* ── Recharts ── */
+.recharts-default-tooltip {
+  background: rgba(20, 38, 58, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+}
+
+.recharts-legend-item-text,
+.recharts-cartesian-axis-tick-value {
+  fill: #fff !important;
+  color: #fff !important;
+}
+
+/* input-field utility */
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.30);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  outline: none;
+  color: #fff;
+  transition: all 0.2s;
+}
+.input-field:focus {
+  border-color: rgba(255, 255, 255, 0.60);
+  box-shadow: 0 0 0 3px rgba(200, 223, 240, 0.20);
+}

@@ -1,0 +1,22 @@
+# Dependencies
+Frontend/node_modules/
+Backend/target/
+
+# Build outputs
+Frontend/dist/
+Frontend/.vite/
+
+# Environment files
+Backend/src/main/resources/application.properties
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
